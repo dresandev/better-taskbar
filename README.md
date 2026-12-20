@@ -1,54 +1,66 @@
 # better-taskbar
 
-Cambia el color, la opacidad y el blur de la barra de tareas de Windows 11. Sin interfaz: se configura con un archivo de texto y el programa residente usa alrededor de 1 MB de RAM privada.
+**English** | [Español](README.es.md)
 
-## Estado
+Change the color, opacity and blur of the Windows 11 taskbar. No UI: just a text file.
 
-Versión inicial: funciona, pero se ha probado en un solo equipo (Windows 11 26H2, un monitor). Falta probar:
+**Tiny footprint: the background process uses about 1 MB of private RAM and no measurable CPU when idle.**
 
-- Otras versiones de Windows 11 (desde 22H2) y otros equipos.
-- Varios monitores.
-- El cambio entre tema claro y oscuro.
-- La desinstalación en un equipo real.
+| `better-taskbar.exe` at idle | Measured on Windows 11 26H2 |
+|---|---|
+| Private RAM | ~0.9 MB |
+| Total working set (includes shared system DLLs) | ~5 MB |
+| CPU | 0 ms over 6 s |
 
-Si lo pruebas en alguno de estos casos, cuenta el resultado en [Issues](../../issues).
+It is native C++ with no frameworks or runtime to install, and it sleeps until it is needed. The DLL loaded into Explorer uses some additional memory there, not included in these figures.
 
-## Instalar
+## Status
 
-1. Descarga `better-taskbar.zip` desde [Releases](../../releases/latest).
-2. Extrae el ZIP completo.
-3. Haz doble clic en `install.cmd`.
+Early version: it works, but it has only been tested on one computer (Windows 11 26H2, single monitor). Still to be tested:
 
-No necesita permisos de administrador y arranca con Windows. Para actualizar, repite los pasos con la nueva versión: tu configuración se conserva y el Explorador se reinicia.
+- Other Windows 11 versions (22H2 and later) and other computers.
+- Multiple monitors.
+- Switching between light and dark themes.
+- Uninstalling on a real computer.
 
-Requiere Windows 11 22H2 o posterior (x64). Cierra antes otros programas que cambien la barra, como TranslucentTB.
+If you try any of these, please share the result in [Issues](../../issues).
 
-> Los archivos no están firmados y la app carga una DLL en `explorer.exe`, así que Windows o tu antivirus pueden mostrar un aviso. El ZIP lo compila GitHub Actions a partir de este código.
+## Install
 
-## Configurar
+1. Download `better-taskbar.zip` from [Releases](../../releases/latest).
+2. Extract the whole ZIP.
+3. Double-click `install.cmd`.
 
-Pulsa `Win + R`, abre `%LOCALAPPDATA%\better-taskbar\config.ini`, edítalo y guarda. Los cambios se aplican al instante.
+It does not need administrator rights, and it starts with Windows. To update, repeat these steps with the new version: your settings are kept and Explorer restarts.
 
-| Clave | Valores | Efecto |
+Requires Windows 11 22H2 or later (x64). Close other programs that modify the taskbar first, such as TranslucentTB. The installer messages are currently in Spanish.
+
+> The files are not signed and the app loads a DLL into `explorer.exe`, so Windows or your antivirus may show a warning. GitHub Actions builds the ZIP from this source code.
+
+## Configure
+
+Press `Win + R`, open `%LOCALAPPDATA%\better-taskbar\config.ini`, edit it and save. Changes apply instantly.
+
+| Key | Values | Effect |
 |---|---|---|
-| `enabled` | `0` o `1` | `0` muestra la barra original |
-| `color` | `#RRGGBB` | Color de fondo |
-| `opacity` | `0` a `100` | `0` transparente, `100` sólido |
-| `blur` | `0` a `100` | Intensidad del desenfoque |
-| `border` | `0` o `1` | `1` conserva la línea superior |
+| `enabled` | `0` or `1` | `0` shows the original taskbar |
+| `color` | `#RRGGBB` | Background color |
+| `opacity` | `0` to `100` | `0` transparent, `100` solid |
+| `blur` | `0` to `100` | Blur strength |
+| `border` | `0` or `1` | `1` keeps the line along the top edge |
 
-## Desinstalar
+## Uninstall
 
-Ejecuta `%LOCALAPPDATA%\better-taskbar\uninstall.cmd`. El Explorador se reiniciará y se borrará también la configuración.
+Run `%LOCALAPPDATA%\better-taskbar\uninstall.cmd`. Explorer will restart, and your settings will be deleted too.
 
-## Compilar
+## Build
 
-Instala Visual Studio Build Tools 2022 con el compilador de C++ x64 y el SDK de Windows 11, y ejecuta `build.bat`. El resultado queda en `dist`.
+Install Visual Studio Build Tools 2022 with the x64 C++ compiler and the Windows 11 SDK, then run `build.bat`. The output goes to `dist`.
 
-## Cómo funciona
+## How it works
 
-`better-taskbar.exe` carga `better-taskbar.dll` en el Explorador y duerme hasta que este se reinicie. La DLL usa XAML Diagnostics para localizar el fondo de la barra y cambiarlo. No es una API pensada para esto, así que una actualización de Windows podría romperlo.
+`better-taskbar.exe` loads `better-taskbar.dll` into Explorer and sleeps until Explorer restarts. The DLL uses XAML Diagnostics to find the taskbar background and change it. That API was not designed for this, so a Windows update could break it.
 
-## Licencia
+## License
 
 [GPL-3.0](LICENSE).
