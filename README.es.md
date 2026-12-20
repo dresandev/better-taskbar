@@ -4,13 +4,31 @@
 
 Cambia el color, la opacidad y el blur de la barra de tareas de Windows 11. Sin interfaz: basta un archivo de texto.
 
+**Blur con un color personalizado**
+
+![Barra de tareas con blur y un color oscuro translúcido](docs/screenshots/blur-color.png)
+
+**Solo blur**
+
+![Barra de tareas con blur y sin color](docs/screenshots/blur.png)
+
+**Totalmente transparente**
+
+![Barra de tareas totalmente transparente](docs/screenshots/transparent.png)
+
+## Consumo de recursos
+
 **Consumo mínimo: el proceso en segundo plano usa alrededor de 1 MB de RAM privada y no gasta CPU apreciable en reposo.**
 
 | `better-taskbar.exe` en reposo | Medido en Windows 11 26H2 |
 |---|---|
-| RAM privada | ~0,9 MB |
+| Memoria privada (reservada) | ~0,9 MB |
 | RAM total en uso (incluye DLL compartidas del sistema) | ~5 MB |
 | CPU | 0 ms en 6 s |
+
+![Administrador de tareas con better-taskbar.exe al 0 % de CPU y 0,5 MB de memoria](docs/screenshots/task-manager.png)
+
+El Administrador de tareas muestra una cifra menor porque solo cuenta la memoria privada que está en la RAM en ese momento, mientras que la tabla recoge toda la memoria privada reservada por el proceso.
 
 Es C++ nativo, sin frameworks ni runtime que instalar, y duerme hasta que hace falta. La DLL cargada en el Explorador usa algo más de memoria allí, no incluida en estas cifras.
 

@@ -4,13 +4,31 @@
 
 Change the color, opacity and blur of the Windows 11 taskbar. No UI: just a text file.
 
+**Blur with a custom color**
+
+![Taskbar with blur and a dark translucent color](docs/screenshots/blur-color.png)
+
+**Blur only**
+
+![Taskbar with blur and no color](docs/screenshots/blur.png)
+
+**Fully transparent**
+
+![Fully transparent taskbar](docs/screenshots/transparent.png)
+
+## Resource usage
+
 **Tiny footprint: the background process uses about 1 MB of private RAM and no measurable CPU when idle.**
 
 | `better-taskbar.exe` at idle | Measured on Windows 11 26H2 |
 |---|---|
-| Private RAM | ~0.9 MB |
+| Private memory (reserved) | ~0.9 MB |
 | Total working set (includes shared system DLLs) | ~5 MB |
 | CPU | 0 ms over 6 s |
+
+![Task Manager showing better-taskbar.exe at 0% CPU and 0.5 MB of memory](docs/screenshots/task-manager.png)
+
+Task Manager shows a lower figure because it only counts the private memory currently held in RAM, while the table lists all the private memory reserved by the process.
 
 It is native C++ with no frameworks or runtime to install, and it sleeps until it is needed. The DLL loaded into Explorer uses some additional memory there, not included in these figures.
 
