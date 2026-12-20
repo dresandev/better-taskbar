@@ -2,6 +2,17 @@
 
 Cambia el color, la opacidad y el blur de la barra de tareas de Windows 11. Sin interfaz: se configura con un archivo de texto y el programa residente usa alrededor de 1 MB de RAM privada.
 
+## Estado
+
+Versión inicial: funciona, pero se ha probado en un solo equipo (Windows 11 26H2, un monitor). Falta probar:
+
+- Otras versiones de Windows 11 (desde 22H2) y otros equipos.
+- Varios monitores.
+- El cambio entre tema claro y oscuro.
+- La desinstalación en un equipo real.
+
+Si lo pruebas en alguno de estos casos, cuenta el resultado en [Issues](../../issues).
+
 ## Instalar
 
 1. Descarga `better-taskbar.zip` desde [Releases](../../releases/latest).
@@ -10,7 +21,7 @@ Cambia el color, la opacidad y el blur de la barra de tareas de Windows 11. Sin 
 
 No necesita permisos de administrador y arranca con Windows. Para actualizar, repite los pasos con la nueva versión: tu configuración se conserva y el Explorador se reinicia.
 
-Requiere Windows 11 22H2 o posterior (x64). Probado en 26H2. Cierra antes otros programas que cambien la barra, como TranslucentTB.
+Requiere Windows 11 22H2 o posterior (x64). Cierra antes otros programas que cambien la barra, como TranslucentTB.
 
 > Los archivos no están firmados y la app carga una DLL en `explorer.exe`, así que Windows o tu antivirus pueden mostrar un aviso. El ZIP lo compila GitHub Actions a partir de este código.
 
