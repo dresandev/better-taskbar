@@ -1,0 +1,4 @@
+EXPORTS
+    HookProc
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

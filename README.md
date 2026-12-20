@@ -1,0 +1,43 @@
+# better-taskbar
+
+Cambia el color, la opacidad y el blur de la barra de tareas de Windows 11. Sin interfaz: se configura con un archivo de texto y el programa residente usa alrededor de 1 MB de RAM privada.
+
+## Instalar
+
+1. Descarga `better-taskbar.zip` desde [Releases](../../releases/latest).
+2. Extrae el ZIP completo.
+3. Haz doble clic en `install.cmd`.
+
+No necesita permisos de administrador y arranca con Windows. Para actualizar, repite los pasos con la nueva versión: tu configuración se conserva y el Explorador se reinicia.
+
+Requiere Windows 11 22H2 o posterior (x64). Probado en 26H2. Cierra antes otros programas que cambien la barra, como TranslucentTB.
+
+> Los archivos no están firmados y la app carga una DLL en `explorer.exe`, así que Windows o tu antivirus pueden mostrar un aviso. El ZIP lo compila GitHub Actions a partir de este código.
+
+## Configurar
+
+Pulsa `Win + R`, abre `%LOCALAPPDATA%\better-taskbar\config.ini`, edítalo y guarda. Los cambios se aplican al instante.
+
+| Clave | Valores | Efecto |
+|---|---|---|
+| `enabled` | `0` o `1` | `0` muestra la barra original |
+| `color` | `#RRGGBB` | Color de fondo |
+| `opacity` | `0` a `100` | `0` transparente, `100` sólido |
+| `blur` | `0` a `100` | Intensidad del desenfoque |
+| `border` | `0` o `1` | `1` conserva la línea superior |
+
+## Desinstalar
+
+Ejecuta `%LOCALAPPDATA%\better-taskbar\uninstall.cmd`. El Explorador se reiniciará y se borrará también la configuración.
+
+## Compilar
+
+Instala Visual Studio Build Tools 2022 con el compilador de C++ x64 y el SDK de Windows 11, y ejecuta `build.bat`. El resultado queda en `dist`.
+
+## Cómo funciona
+
+`better-taskbar.exe` carga `better-taskbar.dll` en el Explorador y duerme hasta que este se reinicie. La DLL usa XAML Diagnostics para localizar el fondo de la barra y cambiarlo. No es una API pensada para esto, así que una actualización de Windows podría romperlo.
+
+## Licencia
+
+[GPL-3.0](LICENSE).

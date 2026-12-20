@@ -1,0 +1,26 @@
+#pragma once
+#include <windows.h>
+#undef GetCurrentTime // choca con un metodo de XAML
+#include <unknwn.h>
+#include <ocidl.h>
+#include <d2d1_1.h>
+#include <d2d1effects.h>
+#include <xamlOM.h>
+#include <windows.graphics.effects.interop.h>
+#include <algorithm>
+#include <atomic>
+#include <memory>
+#include <mutex>
+#include <string_view>
+#include <thread>
+#include <vector>
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.Graphics.Effects.h>
+#include <winrt/Windows.UI.h>
+#include <winrt/Windows.UI.Core.h>
+#include <winrt/Windows.UI.Composition.h>
+#include <winrt/Windows.UI.Xaml.h>
+#include <winrt/Windows.UI.Xaml.Hosting.h>
+#include <winrt/Windows.UI.Xaml.Media.h>
+#include <winrt/Windows.UI.Xaml.Shapes.h>
