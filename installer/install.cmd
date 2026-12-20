@@ -1,4 +1,4 @@
 @echo off
-rem Evita mezclar modulos de PowerShell 7 con Windows PowerShell
+rem Avoid mixing PowerShell 7 modules with Windows PowerShell
 set "PSModulePath="
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1" & pause

@@ -32,7 +32,7 @@ If you try any of these, please share the result in [Issues](../../issues).
 
 It does not need administrator rights, and it starts with Windows. To update, repeat these steps with the new version: your settings are kept and Explorer restarts.
 
-Requires Windows 11 22H2 or later (x64). Close other programs that modify the taskbar first, such as TranslucentTB. The installer messages are currently in Spanish.
+Requires Windows 11 22H2 or later (x64). Close other programs that modify the taskbar first, such as TranslucentTB.
 
 > The files are not signed and the app loads a DLL into `explorer.exe`, so Windows or your antivirus may show a warning. GitHub Actions builds the ZIP from this source code.
 
@@ -43,12 +43,16 @@ Press `Win + R`, open `%LOCALAPPDATA%\better-taskbar\config.ini`, edit it and sa
 | Key | Values | Effect |
 |---|---|---|
 | `enabled` | `0` or `1` | `0` shows the original taskbar |
-| `color` | `#RRGGBB` | Background color |
+| `color_light` | `#RRGGBB` | Background color with the light theme |
+| `color_dark` | `#RRGGBB` | Background color with the dark theme |
+| `color` | `#RRGGBB` | Used when either of the two above is missing |
 | `opacity` | `0` to `100` | `0` transparent, `100` solid |
 | `blur` | `0` to `100` | Blur strength |
 | `border` | `0` or `1` | `1` keeps the line along the top edge |
 
-Your color is kept when you switch between light and dark themes, but Windows changes the color of the text and icons. Pick a light color for the light theme and a dark one for the dark theme so they stay readable.
+The color switches automatically with the Windows theme. Windows also changes the color of the text and icons, so a light color for the light theme and a dark one for the dark theme stay readable.
+
+Updating from 0.1.0? Your `color` still applies to both themes until you add `color_light` and `color_dark`.
 
 ## Uninstall
 

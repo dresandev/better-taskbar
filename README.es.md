@@ -32,7 +32,7 @@ Si lo pruebas en alguno de estos casos, cuenta el resultado en [Issues](../../is
 
 No necesita permisos de administrador y arranca con Windows. Para actualizar, repite los pasos con la nueva versión: tu configuración se conserva y el Explorador se reinicia.
 
-Requiere Windows 11 22H2 o posterior (x64). Cierra antes otros programas que cambien la barra, como TranslucentTB.
+Requiere Windows 11 22H2 o posterior (x64). Cierra antes otros programas que cambien la barra, como TranslucentTB. El instalador y los comentarios de `config.ini` están en inglés.
 
 > Los archivos no están firmados y la app carga una DLL en `explorer.exe`, así que Windows o tu antivirus pueden mostrar un aviso. El ZIP lo compila GitHub Actions a partir de este código.
 
@@ -43,12 +43,16 @@ Pulsa `Win + R`, abre `%LOCALAPPDATA%\better-taskbar\config.ini`, edítalo y gua
 | Clave | Valores | Efecto |
 |---|---|---|
 | `enabled` | `0` o `1` | `0` muestra la barra original |
-| `color` | `#RRGGBB` | Color de fondo |
+| `color_light` | `#RRGGBB` | Color de fondo con el tema claro |
+| `color_dark` | `#RRGGBB` | Color de fondo con el tema oscuro |
+| `color` | `#RRGGBB` | Se usa si falta alguno de los dos anteriores |
 | `opacity` | `0` a `100` | `0` transparente, `100` sólido |
 | `blur` | `0` a `100` | Intensidad del desenfoque |
 | `border` | `0` o `1` | `1` conserva la línea superior |
 
-Tu color se conserva al cambiar entre tema claro y oscuro, pero Windows cambia el color del texto y los iconos. Usa un color claro con el tema claro y uno oscuro con el oscuro para que se lean bien.
+El color cambia solo con el tema de Windows. Windows también cambia el color del texto y los iconos, así que un color claro con el tema claro y uno oscuro con el oscuro se leen bien.
+
+¿Actualizas desde la 0.1.0? Tu `color` sigue valiendo para ambos temas hasta que añadas `color_light` y `color_dark`.
 
 ## Desinstalar
 

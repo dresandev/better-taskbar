@@ -26,6 +26,16 @@ struct Config
 
 static wchar_t g_dir[MAX_PATH]; // carpeta de la DLL, terminada en '\'
 
+static constexpr wchar_t ThemeKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize";
+
+// Tema del sistema, que es el que sigue la barra (no el de las aplicaciones).
+static bool IsLightTheme()
+{
+    DWORD light = 0, size = sizeof(light);
+    RegGetValueW(HKEY_CURRENT_USER, ThemeKey, L"SystemUsesLightTheme", RRF_RT_REG_DWORD, nullptr, &light, &size);
+    return light != 0;
+}
+
 static Config ReadConfig()
 {
     wchar_t path[MAX_PATH + 16];
@@ -37,8 +47,10 @@ static Config ReadConfig()
         return value < 0 ? 0 : value > max ? max : value;
     };
 
-    wchar_t text[32];
-    GetPrivateProfileStringW(L"taskbar", L"color", L"#1E1E2E", text, ARRAYSIZE(text), path);
+    // color_light o color_dark segun el tema; si falta, se usa "color" para ambos.
+    wchar_t common[32], text[32];
+    GetPrivateProfileStringW(L"taskbar", L"color", L"#1E1E2E", common, ARRAYSIZE(common), path);
+    GetPrivateProfileStringW(L"taskbar", IsLightTheme() ? L"color_light" : L"color_dark", common, text, ARRAYSIZE(text), path);
     const unsigned long rgb = wcstoul(text[0] == L'#' ? text + 1 : text, nullptr, 16);
 
     Config c;
@@ -157,25 +169,41 @@ static void ApplyAll()
     }
 }
 
-// Duerme hasta que cambia algo en la carpeta y recarga config.ini.
+// Duerme hasta que cambia la carpeta de config.ini o el tema de Windows, y recarga.
 static void WatchConfig()
 {
-    HANDLE change = FindFirstChangeNotificationW(g_dir, FALSE, FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_FILE_NAME);
-    if (change == INVALID_HANDLE_VALUE) return;
+    HANDLE folder = FindFirstChangeNotificationW(g_dir, FALSE, FILE_NOTIFY_CHANGE_LAST_WRITE | FILE_NOTIFY_CHANGE_FILE_NAME);
+    if (folder == INVALID_HANDLE_VALUE) return;
 
-    while (WaitForSingleObject(change, INFINITE) == WAIT_OBJECT_0)
+    HKEY key = nullptr;
+    HANDLE theme = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    RegOpenKeyExW(HKEY_CURRENT_USER, ThemeKey, 0, KEY_NOTIFY, &key);
+    auto watchTheme = [&] { return theme && key && RegNotifyChangeKeyValue(key, FALSE, REG_NOTIFY_CHANGE_LAST_SET, theme, TRUE) == ERROR_SUCCESS; };
+
+    const HANDLE events[]{ folder, theme };
+    DWORD count = watchTheme() ? 2 : 1; // si falla el aviso del tema, seguimos con el archivo
+
+    for (;;)
     {
-        Sleep(100); // el editor puede guardar en varios pasos
-        FindNextChangeNotification(change);
+        // Se lee despues de activar los avisos para no perder ningun cambio.
         const Config next = ReadConfig();
+        bool changed;
         {
             std::scoped_lock lock(g_lock);
-            if (next == g_config) continue;
+            changed = !(next == g_config);
             g_config = next;
         }
-        ApplyAll();
+        if (changed) ApplyAll();
+
+        const DWORD event = WaitForMultipleObjects(count, events, FALSE, INFINITE);
+        if (event == WAIT_OBJECT_0)
+        {
+            Sleep(100); // el editor puede guardar en varios pasos
+            if (!FindNextChangeNotification(folder)) return;
+        }
+        else if (event == WAIT_OBJECT_0 + 1) count = watchTheme() ? 2 : 1;
+        else return;
     }
-    FindCloseChangeNotification(change);
 }
 
 // ---------------------------------------------------------------- observador del arbol XAML

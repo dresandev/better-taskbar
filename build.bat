@@ -10,7 +10,7 @@ if not exist dist mkdir dist
 
 cl /nologo /std:c++20 /permissive- /W4 /O1 /GL /Gw /MT /EHsc /DUNICODE /DNDEBUG /DWIN32_LEAN_AND_MEAN /DNOMINMAX /Fobuild\ src\dll.cpp ^
   /link /DLL /LTCG /OPT:REF /OPT:ICF /DEF:src\dll.def /IMPLIB:build\dll.lib /OUT:dist\better-taskbar.dll ^
-  user32.lib ole32.lib oleaut32.lib runtimeobject.lib dxguid.lib || exit /b 1
+  user32.lib ole32.lib oleaut32.lib runtimeobject.lib dxguid.lib advapi32.lib || exit /b 1
 
 cl /nologo /std:c++20 /W4 /O1 /GS- /DUNICODE /Fobuild\ src\main.cpp ^
   /link /NODEFAULTLIB /ENTRY:Start /SUBSYSTEM:WINDOWS /OUT:dist\better-taskbar.exe kernel32.lib user32.lib || exit /b 1
