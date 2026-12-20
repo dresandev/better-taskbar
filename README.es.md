@@ -20,7 +20,6 @@ Versión inicial: funciona, pero se ha probado en un solo equipo (Windows 11 26H
 
 - Otras versiones de Windows 11 (desde 22H2) y otros equipos.
 - Varios monitores.
-- El cambio entre tema claro y oscuro.
 - La desinstalación en un equipo real.
 
 Si lo pruebas en alguno de estos casos, cuenta el resultado en [Issues](../../issues).
@@ -48,6 +47,8 @@ Pulsa `Win + R`, abre `%LOCALAPPDATA%\better-taskbar\config.ini`, edítalo y gua
 | `opacity` | `0` a `100` | `0` transparente, `100` sólido |
 | `blur` | `0` a `100` | Intensidad del desenfoque |
 | `border` | `0` o `1` | `1` conserva la línea superior |
+
+Tu color se conserva al cambiar entre tema claro y oscuro, pero Windows cambia el color del texto y los iconos. Usa un color claro con el tema claro y uno oscuro con el oscuro para que se lean bien.
 
 ## Desinstalar
 

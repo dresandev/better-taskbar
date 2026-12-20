@@ -20,7 +20,6 @@ Early version: it works, but it has only been tested on one computer (Windows 11
 
 - Other Windows 11 versions (22H2 and later) and other computers.
 - Multiple monitors.
-- Switching between light and dark themes.
 - Uninstalling on a real computer.
 
 If you try any of these, please share the result in [Issues](../../issues).
@@ -48,6 +47,8 @@ Press `Win + R`, open `%LOCALAPPDATA%\better-taskbar\config.ini`, edit it and sa
 | `opacity` | `0` to `100` | `0` transparent, `100` solid |
 | `blur` | `0` to `100` | Blur strength |
 | `border` | `0` or `1` | `1` keeps the line along the top edge |
+
+Your color is kept when you switch between light and dark themes, but Windows changes the color of the text and icons. Pick a light color for the light theme and a dark one for the dark theme so they stay readable.
 
 ## Uninstall
 
